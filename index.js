@@ -207,8 +207,11 @@ app.put("/api/recipes/:id", async (req, res) => {
 app.delete("/api/recipes/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { userEmail } = req.query;
-
+    // Accept userEmail from either query or body for flexibility
+    let userEmail = req.query.userEmail;
+    if (!userEmail && req.body && req.body.userEmail) {
+      userEmail = req.body.userEmail;
+    }
     if (!userEmail)
       return res.status(400).json({ message: "User email is required" });
     if (!mongoose.Types.ObjectId.isValid(id)) {
