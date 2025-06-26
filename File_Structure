@@ -1,0 +1,9 @@
+recipe-book-app-server/
+│
+├── .env                          
+├── .gitignore                      
+├── index.js                       
+├── package.json                   
+├── package-lock.json             
+└── README.md                      
+
