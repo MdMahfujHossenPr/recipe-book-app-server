@@ -115,7 +115,7 @@ app.post("/api/recipes", async (req, res) => {
   }
 });
 
-// GET - সব রেসিপি দেখানো
+// GET - All Recipes
 app.get("/api/recipes", async (req, res) => {
   try {
     const recipes = await Recipe.find();
