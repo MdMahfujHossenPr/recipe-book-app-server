@@ -458,7 +458,7 @@ app.post("/api/users/login", async (req, res) => {
   }
 });
 
-// GET all users for login testing/admin
+// GET all users for login testing/Admin
 app.get("/api/users/login", async (req, res) => {
   try {
     const users = await User.find();
@@ -470,7 +470,7 @@ app.get("/api/users/login", async (req, res) => {
   }
 });
 
-// সার্ভার শুরু
+// server start
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
