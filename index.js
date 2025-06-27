@@ -155,7 +155,7 @@ app.get("/api/recipes/:id", async (req, res) => {
   }
 });
 
-// GET - ইউজারের নিজস্ব রেসিপি দেখানো
+// GET - user's recipes by email
 app.get("/api/my-recipes", async (req, res) => {
   try {
     const { email } = req.query;
