@@ -131,7 +131,7 @@ app.get("/api/recipes", async (req, res) => {
   }
 });
 
-// GET - আইডি দিয়ে এক রেসিপি দেখানো
+// GET - Monitored route to fetch a single recipe by ID
 app.get("/api/recipes/:id", async (req, res) => {
   try {
     const { id } = req.params;
