@@ -169,7 +169,7 @@ app.get("/api/my-recipes", async (req, res) => {
   }
 });
 
-// PUT - রেসিপি আপডেট (শুধুমাত্র মালিক হলে)
+// PUT - Resipe Update (only if owner)
 app.put("/api/recipes/:id", async (req, res) => {
   try {
     const { id } = req.params;
