@@ -203,7 +203,7 @@ app.put("/api/recipes/:id", async (req, res) => {
   }
 });
 
-// DELETE - রেসিপি ডিলিট (শুধুমাত্র মালিক হলে)
+// DELETE - Recipe Deletion (only if owner)
 app.delete("/api/recipes/:id", async (req, res) => {
   try {
     const { id } = req.params;
