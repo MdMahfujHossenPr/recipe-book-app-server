@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 5000;
 
 // CORS configuration to allow credentials and specific origin
 const corsOptions = {
-  origin: "http://localhost:5173", // Change to your frontend URL in production
+  origin: ["http://localhost:5173", "https://recipes-books-apps.netlify.app"], // Allow both local and deployed frontend
   credentials: true,
 };
 app.use(cors(corsOptions));
@@ -470,60 +470,9 @@ app.get("/api/users/login", async (req, res) => {
   }
 });
 
-// Alias registration route for compatibility
-app.post("/api/users/register", async (req, res) => {
-  // Forward to the main registration logic
-  req.url = "/api/users";
-  app._router.handle(req, res);
-});
-
 // Root route for health check or welcome message
 app.get("/", (req, res) => {
   res.status(200).json({ message: "Recipe Book App Server is running!" });
-});
-
-// GET - Single user by email (query param)
-app.get("/api/users/by-email", async (req, res) => {
-  const { email } = req.query;
-  if (!email) return res.status(400).json({ message: "Email is required" });
-  try {
-    const user = await User.findOne({ email });
-    if (!user) return res.status(404).json({ message: "User not found" });
-    res.status(200).json(user);
-  } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Failed to fetch user", error: error.message });
-  }
-});
-
-// GET - All recipes by category (query param)
-app.get("/api/recipes/by-category", async (req, res) => {
-  const { category } = req.query;
-  if (!category)
-    return res.status(400).json({ message: "Category is required" });
-  try {
-    const recipes = await Recipe.find({ categories: category });
-    res.status(200).json(recipes);
-  } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Failed to fetch recipes", error: error.message });
-  }
-});
-
-// GET - All recipes by cuisine (query param)
-app.get("/api/recipes/by-cuisine", async (req, res) => {
-  const { cuisine } = req.query;
-  if (!cuisine) return res.status(400).json({ message: "Cuisine is required" });
-  try {
-    const recipes = await Recipe.find({ cuisine });
-    res.status(200).json(recipes);
-  } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Failed to fetch recipes", error: error.message });
-  }
 });
 
 // server start
